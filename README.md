@@ -212,3 +212,8 @@ dotnet run --launch-profile https
 cd fe
 yarn dev
 ```
+
+## 8. GIT repositorie
+https://github.com/phrabak/GAB.git
+
+for accessing the repository, use this account: `phrabak@gmail.com`
