@@ -167,6 +167,21 @@ Check before uploading:
 - `publish\wwwroot\index.html` exists.
 - `publish\wwwroot` does **not** contain `news.xml` or `secrets.xml`.
 
+GIT: push publish folder into git
+
+```powershell
+# 1. Remove the ignore rule (or edit .gitignore by hand and delete the line "publish/")
+(Get-Content .gitignore) | Where-Object { $_ -ne 'publish/' } | Set-Content .gitignore
+
+# 2. Stage the folder
+git add .gitignore publish -f
+
+# 4. Commit and push
+git commit -m "Add publish output"
+git push origin
+```
+
+
 Upload the contents of `publish\` to the site folder. Do **not** overwrite `news.xml` and `secrets.xml` on the server after the first deployment.
 
 Do **not** create an IIS sub-application named `/api`, because the URLs would become `/api/api/...`.
