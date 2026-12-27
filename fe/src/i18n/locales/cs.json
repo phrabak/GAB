@@ -358,6 +358,7 @@
     "setOpeningHours": "Upravit ordinační dobu",
     "setPreventiveCheckups": "Upravit preventivní prohlídky",
     "setContact": "Upravit kontakty",
+    "setPriceList": "Upravit ceník",
     "invalidCredentials": "Neplatné uživatelské jméno nebo heslo.",
     "loginFailed": "Přihlášení se nezdařilo. Server není dostupný."
   },
@@ -394,6 +395,18 @@
     "saveFailed": "Preventivní prohlídky se nepodařilo uložit.",
     "showPreview": "Zobrazit náhled",
     "backToEdit": "Zpět k úpravám"
+  },
+  "setPriceList": {
+    "title": "Upravit ceník",
+    "rowLabel": "Výkon",
+    "priceLabel": "Cena",
+    "deleteRow": "Smazat řádek",
+    "deleteRowConfirm": "Opravdu chcete tento řádek smazat?",
+    "addRow": "Přidat řádek",
+    "loadFailed": "Ceník se nepodařilo načíst.",
+    "saveFailed": "Ceník se nepodařilo uložit.",
+    "showPreview": "Zobrazit náhled ceníku",
+    "backToEdit": "Zpět na úpravu ceníku"
   },
   "setContact": {
     "title": "Upravit kontakty",

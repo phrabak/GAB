@@ -34,6 +34,7 @@ import SettingsIcon from "@mui/icons-material/Settings";
 import ScheduleIcon from "@mui/icons-material/Schedule";
 import HealthAndSafetyIcon from "@mui/icons-material/HealthAndSafety";
 import ContactPhoneIcon from "@mui/icons-material/ContactPhone";
+import PaymentsIcon from "@mui/icons-material/Payments";
 import { authAtom, selectedMenuAtom } from "@/store/atoms";
 import { useTranslation } from "@/i18n/useTranslation";
 import LoginForm from "@/features/auth/LoginForm";
@@ -43,6 +44,7 @@ import SetAboutUs from "@/features/auth/SetAboutUs";
 import SetOpeningHours from "@/features/auth/SetOpeningHours";
 import SetPreventiveCheckups from "@/features/auth/SetPreventiveCheckups";
 import SetContact from "@/features/auth/SetContact";
+import SetPriceList from "@/features/auth/SetPriceList";
 import AboutUs from "@/features/content/AboutUs";
 import Contact from "@/features/content/Contact";
 import News from "@/features/content/News";
@@ -255,6 +257,17 @@ export default function AppShell() {
                       </ListItemIcon>
                       {t("auth.setContact")}
                     </MenuItem>
+                    <MenuItem
+                      onClick={() => {
+                        closeUserMenu();
+                        setSelectedMenu("setPriceList");
+                      }}
+                    >
+                      <ListItemIcon>
+                        <PaymentsIcon fontSize="small" />
+                      </ListItemIcon>
+                      {t("auth.setPriceList")}
+                    </MenuItem>
                   </Menu>
                 </>
               )}
@@ -315,6 +328,7 @@ export default function AppShell() {
         {selectedMenu === "setOpeningHours" && auth.isAuthenticated && <SetOpeningHours />}
         {selectedMenu === "setPreventiveCheckups" && auth.isAuthenticated && <SetPreventiveCheckups />}
         {selectedMenu === "setContact" && auth.isAuthenticated && <SetContact />}
+        {selectedMenu === "setPriceList" && auth.isAuthenticated && <SetPriceList />}
         </Box>
       </Container>
       </Box>

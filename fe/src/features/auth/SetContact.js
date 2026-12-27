@@ -290,7 +290,7 @@ export default function SetContact() {
           // Restarts each time display switches back from none.
           animation: `${reveal} 0.6s ease-out`,
           p: 2,
-          mx: { md: "-10%" },
+          mx: { md: "-3%" },
           bgcolor: "rgba(255, 255, 255, 0.8)",
           borderRadius: 2,
         }}

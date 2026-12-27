@@ -358,6 +358,7 @@
     "setOpeningHours": "Edit opening hours",
     "setPreventiveCheckups": "Edit preventive check-ups",
     "setContact": "Edit contacts",
+    "setPriceList": "Edit price list",
     "invalidCredentials": "Invalid username or password.",
     "loginFailed": "Sign-in failed. The server is not available."
   },
@@ -394,6 +395,18 @@
     "saveFailed": "Failed to save the preventive check-ups.",
     "showPreview": "Show preview",
     "backToEdit": "Back to editing"
+  },
+  "setPriceList": {
+    "title": "Edit price list",
+    "rowLabel": "Procedure",
+    "priceLabel": "Price",
+    "deleteRow": "Delete row",
+    "deleteRowConfirm": "Do you really want to delete this row?",
+    "addRow": "Add row",
+    "loadFailed": "Failed to load the price list.",
+    "saveFailed": "Failed to save the price list.",
+    "showPreview": "Show price list preview",
+    "backToEdit": "Back to editing price list"
   },
   "setContact": {
     "title": "Edit contacts",

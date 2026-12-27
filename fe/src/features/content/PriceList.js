@@ -11,7 +11,10 @@ import {
   TableRow,
   Typography,
 } from "@mui/material";
+import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "@/i18n/useTranslation";
+import { getPriceList } from "./priceListApi";
+import { TABLE_KEYS, formatPrice, resolvePriceList } from "./priceListData";
 
 function PriceTable({ title, rows }) {
   return (
@@ -64,13 +67,14 @@ function PriceTable({ title, rows }) {
 }
 
 export default function PriceList() {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
 
-  const tableKeys = ["school", "sport", "vaccination", "certificates", "administrative", "other"];
-  const tables = tableKeys.map((key) => ({
+  const { data: stored } = useQuery({ queryKey: ["priceList"], queryFn: getPriceList });
+  const rowsByTable = resolvePriceList(stored, locale);
+  const tables = TABLE_KEYS.map((key) => ({
     key,
     title: t(`priceList.tables.${key}.title`),
-    rows: t(`priceList.tables.${key}.rows`),
+    rows: rowsByTable[key].map((row) => ({ label: row.label, price: formatPrice(row) })),
   }));
 
   return (

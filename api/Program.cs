@@ -10,6 +10,7 @@ builder.Services.AddSingleton<SettingsStore>();
 builder.Services.AddSingleton<OpeningHoursStore>();
 builder.Services.AddSingleton<PreventiveCheckupsStore>();
 builder.Services.AddSingleton<ContactsStore>();
+builder.Services.AddSingleton<PriceListStore>();
 builder.Services.AddCors(o => o.AddDefaultPolicy(p =>
     p.WithOrigins("http://localhost:3000").AllowAnyHeader().AllowAnyMethod()));
 

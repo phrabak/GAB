@@ -1,13 +1,18 @@
 using GABERA.Api.Models;
 using GABERA.Api.Services;
+using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GABERA.Api.Controllers;
 
 [ApiController]
 [Route("api/info")]
-public sealed class InfoController(NewsStore store, SettingsStore settingsStore, OpeningHoursStore openingHoursStore, PreventiveCheckupsStore checkupsStore, ContactsStore contactsStore) : ControllerBase
+public sealed class InfoController(NewsStore store, SettingsStore settingsStore, OpeningHoursStore openingHoursStore, PreventiveCheckupsStore checkupsStore, ContactsStore contactsStore, PriceListStore priceListStore) : ControllerBase
 {
+    private static readonly string[] PriceTableKeys = ["school", "sport", "vaccination", "certificates", "administrative", "other"];
+    // The currency unit is fixed; only the number can vary.
+    private static readonly Regex PricePattern = new(@"^\d{1,7}(,- Kč(/hod)?)$", RegexOptions.Compiled);
+    private const int MaxPriceRows = 50;
     private const int ServiceTextMaxLength = 1000;
     private const int TimeMaxLength = 50;
     private const int KeyMaxLength = 10;
@@ -154,6 +159,36 @@ public sealed class InfoController(NewsStore store, SettingsStore settingsStore,
         }
 
         checkupsStore.Save(data);
+        return NoContent();
+    }
+
+    [HttpGet("pricelist")]
+    public ActionResult<PriceListData> GetPriceList() => priceListStore.Load();
+
+    [HttpPost("pricelist")]
+    public IActionResult SavePriceList([FromBody] PriceListData data)
+    {
+        if (data.Tables is { } tables)
+        {
+            if (tables.Keys.Any(key => !PriceTableKeys.Contains(key))) return BadRequest();
+
+            foreach (var rows in tables.Values)
+            {
+                if (rows is null || rows.Count > MaxPriceRows) return BadRequest();
+
+                foreach (var row in rows)
+                {
+                    if (row is null) return BadRequest();
+                    var label = CleanTexts(row.Label, ServiceTextMaxLength);
+                    var price = row.Price?.Trim() ?? string.Empty;
+                    if (label is null || !PricePattern.IsMatch(price)) return BadRequest();
+                    row.Label = label;
+                    row.Price = price;
+                }
+            }
+        }
+
+        priceListStore.Save(data);
         return NoContent();
     }
 

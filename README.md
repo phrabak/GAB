@@ -200,3 +200,15 @@ $env:Path += ";$env:LOCALAPPDATA\Programs\WinSCP"
 ```
 
 If you get **500.19**, the Hosting Bundle is missing. **500.31** or **500.30** means a missing or wrong .NET runtime version, or the app failed to start (check the Windows Event Log → Application). **403/404 on `/`** means `UseDefaultFiles`/`UseStaticFiles` is missing or `wwwroot` is empty.
+
+## 7. Run commands api/fe
+
+```powershell
+# Run the API
+cd api
+dotnet run --launch-profile https  
+
+# Run the frontend
+cd fe
+yarn dev
+```
