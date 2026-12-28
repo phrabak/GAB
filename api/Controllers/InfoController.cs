@@ -9,9 +9,10 @@ namespace GABERA.Api.Controllers;
 [Route("api/info")]
 public sealed class InfoController(NewsStore store, SettingsStore settingsStore, OpeningHoursStore openingHoursStore, PreventiveCheckupsStore checkupsStore, ContactsStore contactsStore, PriceListStore priceListStore) : ControllerBase
 {
-    private static readonly string[] PriceTableKeys = ["school", "sport", "vaccination", "certificates", "administrative", "other"];
+    private static readonly Regex PriceTableKeyPattern = new(@"^[A-Za-z0-9_-]{1,36}$", RegexOptions.Compiled);
+    private const int MaxPriceTables = 20;
     // The currency unit is fixed; only the number can vary.
-    private static readonly Regex PricePattern = new(@"^\d{1,7}(,- Kč(/hod)?)$", RegexOptions.Compiled);
+    private static readonly Regex PricePattern = new(@"^\d{1,7}( Kč(/hod)?)$", RegexOptions.Compiled);
     private const int MaxPriceRows = 50;
     private const int ServiceTextMaxLength = 1000;
     private const int TimeMaxLength = 50;
@@ -170,13 +171,17 @@ public sealed class InfoController(NewsStore store, SettingsStore settingsStore,
     {
         if (data.Tables is { } tables)
         {
-            if (tables.Keys.Any(key => !PriceTableKeys.Contains(key))) return BadRequest();
+            if (tables.Count > MaxPriceTables || tables.Any(table => table is null)) return BadRequest();
+            if (tables.Any(table => !PriceTableKeyPattern.IsMatch(table.Key ?? string.Empty))) return BadRequest();
+            if (tables.Select(table => table.Key).Distinct().Count() != tables.Count) return BadRequest();
 
-            foreach (var rows in tables.Values)
+            foreach (var table in tables)
             {
-                if (rows is null || rows.Count > MaxPriceRows) return BadRequest();
+                var title = CleanTexts(table.Title, ServiceTextMaxLength);
+                if (title is null || table.Rows is null || table.Rows.Count > MaxPriceRows) return BadRequest();
+                table.Title = title;
 
-                foreach (var row in rows)
+                foreach (var row in table.Rows)
                 {
                     if (row is null) return BadRequest();
                     var label = CleanTexts(row.Label, ServiceTextMaxLength);

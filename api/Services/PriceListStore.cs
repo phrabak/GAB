@@ -18,9 +18,11 @@ public sealed class PriceListStore
         var doc = new XDocument(
             new XElement("priceList",
                 data.Tables is null ? null : new XElement("tables",
-                    data.Tables.Select(table => new XElement("table",
+                    data.Tables.Select((table, tableIndex) => new XElement("table",
                         new XAttribute("key", table.Key),
-                        table.Value.Select((row, index) => new XElement("row",
+                        new XAttribute("index", tableIndex),
+                        table.Title.Select(XmlLang.Element("title")),
+                        table.Rows.Select((row, index) => new XElement("row",
                             new XAttribute("index", index),
                             row.Label.Select(XmlLang.Element("label")),
                             new XElement("price", row.Price))))))));
@@ -45,16 +47,21 @@ public sealed class PriceListStore
             {
                 Tables = root.Element("tables")?.Elements("table")
                     .Where(table => !string.IsNullOrEmpty((string?)table.Attribute("key")))
-                    .ToDictionary(
-                        table => (string)table.Attribute("key")!,
-                        table => table.Elements("row")
+                    .OrderBy(table => (int?)table.Attribute("index") ?? int.MaxValue)
+                    .Select(table => new PriceTableData
+                    {
+                        Key = (string)table.Attribute("key")!,
+                        Title = XmlLang.Read(table, "title"),
+                        Rows = table.Elements("row")
                             .OrderBy(row => (int?)row.Attribute("index") ?? int.MaxValue)
                             .Select(row => new PriceRowData
                             {
                                 Label = XmlLang.Read(row, "label"),
                                 Price = row.Element("price")?.Value ?? string.Empty
                             })
-                            .ToList())
+                            .ToList()
+                    })
+                    .ToList()
             };
         }
     }

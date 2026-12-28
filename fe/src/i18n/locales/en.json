@@ -42,49 +42,49 @@
       "school": {
         "title": "School",
         "rows": [
-          { "label": "Application for infant swimming lessons", "price": "100,- Kč" },
-          { "label": "Application for nursery and kindergarten", "price": "200,- Kč" },
-          { "label": "Medical fitness certificate for education - secondary and university (1 field of study)", "price": "200,- Kč" },
-          { "label": "Medical fitness certificate for education - secondary and university (additional field of study)", "price": "100,- Kč" },
-          { "label": "Medical fitness certificate for participation in recreational events", "price": "300,- Kč" }
+          { "label": "Application for infant swimming lessons", "price": "100 Kč" },
+          { "label": "Application for nursery and kindergarten", "price": "200 Kč" },
+          { "label": "Medical fitness certificate for education - secondary and university (1 field of study)", "price": "200 Kč" },
+          { "label": "Medical fitness certificate for education - secondary and university (additional field of study)", "price": "100 Kč" },
+          { "label": "Medical fitness certificate for participation in recreational events", "price": "300 Kč" }
         ]
       },
       "sport": {
         "title": "Sport medical certificates are valid for 1 year according to legislation",
         "rows": [
-          { "label": "Medical fitness certificate for competitive sport - initial examination", "price": "400,- Kč" },
-          { "label": "Medical fitness certificate for competitive sport - repeat examination", "price": "300,- Kč" },
-          { "label": "Medical fitness certificate for sport - organized sport, school swimming, PE", "price": "200,- Kč" }
+          { "label": "Medical fitness certificate for competitive sport - initial examination", "price": "400 Kč" },
+          { "label": "Medical fitness certificate for competitive sport - repeat examination", "price": "300 Kč" },
+          { "label": "Medical fitness certificate for sport - organized sport, school swimming, PE", "price": "200 Kč" }
         ]
       },
       "vaccination": {
         "title": "Vaccination",
         "rows": [
-          { "label": "Vaccination at own request - vaccine administration", "price": "200,- Kč" }
+          { "label": "Vaccination at own request - vaccine administration", "price": "200 Kč" }
         ]
       },
       "certificates": {
         "title": "Certificates and licenses",
         "rows": [
-          { "label": "Issuance of medical fitness certificate for work in the food industry, for welder's license", "price": "300,- Kč" },
-          { "label": "Medical fitness certificate for driving license, firearms license", "price": "500,- Kč" },
-          { "label": "Occupational medical certificate", "price": "500,- Kč" }
+          { "label": "Issuance of medical fitness certificate for work in the food industry, for welder's license", "price": "300 Kč" },
+          { "label": "Medical fitness certificate for driving license, firearms license", "price": "500 Kč" },
+          { "label": "Occupational medical certificate", "price": "500 Kč" }
         ]
       },
       "administrative": {
         "title": "Administrative tasks",
         "rows": [
-          { "label": "Copy from medical records - 1 page", "price": "10,- Kč" },
-          { "label": "Issuance of a duplicate vaccination card", "price": "200,- Kč" },
-          { "label": "Extract from medical records at patient's request (for part-time job etc.)", "price": "300,- Kč" },
-          { "label": "Completion of insurance form for insurance company", "price": "300,- Kč" }
+          { "label": "Copy from medical records - 1 page", "price": "10 Kč" },
+          { "label": "Issuance of a duplicate vaccination card", "price": "200 Kč" },
+          { "label": "Extract from medical records at patient's request (for part-time job etc.)", "price": "300 Kč" },
+          { "label": "Completion of insurance form for insurance company", "price": "300 Kč" }
         ]
       },
       "other": {
         "title": "Other",
         "rows": [
-          { "label": "Ear piercing:", "price": "700,- Kč" },
-          { "label": "Consultation on health status of unregistered patients:", "price": "1000,- Kč/hod" }
+          { "label": "Ear piercing:", "price": "700 Kč" },
+          { "label": "Consultation on health status of unregistered patients:", "price": "1000 Kč/hod" }
         ]
       }
     }
@@ -403,6 +403,10 @@
     "deleteRow": "Delete row",
     "deleteRowConfirm": "Do you really want to delete this row?",
     "addRow": "Add row",
+    "groupLabel": "Group title",
+    "deleteGroup": "Delete group",
+    "deleteGroupConfirm": "Do you really want to delete this group with all its rows?",
+    "addGroup": "Add group",
     "loadFailed": "Failed to load the price list.",
     "saveFailed": "Failed to save the price list.",
     "showPreview": "Show price list preview",

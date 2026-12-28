@@ -1,106 +1,118 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <priceList>
   <tables>
-    <table key="school">
-      <row index="0">
-        <label lang="en">Application for infant swimming lessons</label>
-        <label lang="cs">Přihláška plávání kojenců</label>
-        <price>100,- Kč</price>
-      </row>
-      <row index="1">
-        <label lang="en">Application for nursery and kindergarten</label>
-        <label lang="cs">Přihláška do jeslí a mateřské školky</label>
-        <price>200,- Kč</price>
-      </row>
-      <row index="2">
-        <label lang="en">Medical fitness certificate for education - secondary and university (1 field of study)</label>
-        <label lang="cs">Posudek o zdravotní způsobilosti ke vzdělání - střední a vysoká škola (1 obor)</label>
-        <price>200,- Kč</price>
-      </row>
-      <row index="3">
-        <label lang="en">Medical fitness certificate for education - secondary and university (additional field of study)</label>
-        <label lang="cs">Posudek o zdravotní způsobilosti ke vzdělání - střední a vysoká škola (další obor)</label>
-        <price>100,- Kč</price>
-      </row>
-      <row index="4">
-        <label lang="en">Medical fitness certificate for participation in recreational events</label>
-        <label lang="cs">Posudek o zdravotní způsobilosti k účasti na zotavovacích akcích</label>
-        <price>300,- Kč</price>
-      </row>
-    </table>
-    <table key="sport">
+    <table key="sport" index="0">
+      <title lang="en">Sport medical certificates are valid for 1 year according to legislation</title>
+      <title lang="cs">Sport - sportovní posudky mají podle legislativy platnost 1 rok</title>
       <row index="0">
         <label lang="en">Medical fitness certificate for competitive sport - initial examination</label>
         <label lang="cs">Posudek o zdravotní způsobilosti pro výkonnostní sport - vstupní výkonnostní</label>
-        <price>400,- Kč</price>
+        <price>400 Kč</price>
       </row>
       <row index="1">
         <label lang="en">Medical fitness certificate for competitive sport - repeat examination</label>
         <label lang="cs">Posudek o zdravotní způsobilosti pro výkonnostní sport - opakovaná výkonnostní</label>
-        <price>300,- Kč</price>
+        <price>300 Kč</price>
       </row>
       <row index="2">
         <label lang="en">Medical fitness certificate for sport - organized sport, school swimming, PE</label>
         <label lang="cs">Posudek o zdravotní způsobilosti pro sport - organizovaný sport, školní plávání, TV</label>
-        <price>200,- Kč</price>
+        <price>200 Kč</price>
       </row>
     </table>
-    <table key="vaccination">
+    <table key="school" index="1">
+      <title lang="en">School</title>
+      <title lang="cs">Škola</title>
+      <row index="0">
+        <label lang="en">Application for infant swimming lessons</label>
+        <label lang="cs">Přihláška plávání kojenců</label>
+        <price>100 Kč</price>
+      </row>
+      <row index="1">
+        <label lang="en">Application for nursery and kindergarten</label>
+        <label lang="cs">Přihláška do jeslí a mateřské školky</label>
+        <price>200 Kč</price>
+      </row>
+      <row index="2">
+        <label lang="en">Medical fitness certificate for education - secondary and university (1 field of study)</label>
+        <label lang="cs">Posudek o zdravotní způsobilosti ke vzdělání - střední a vysoká škola (1 obor)</label>
+        <price>200 Kč</price>
+      </row>
+      <row index="3">
+        <label lang="en">Medical fitness certificate for education - secondary and university (additional field of study)</label>
+        <label lang="cs">Posudek o zdravotní způsobilosti ke vzdělání - střední a vysoká škola (další obor)</label>
+        <price>100 Kč</price>
+      </row>
+      <row index="4">
+        <label lang="en">Medical fitness certificate for participation in recreational events</label>
+        <label lang="cs">Posudek o zdravotní způsobilosti k účasti na zotavovacích akcích</label>
+        <price>300 Kč</price>
+      </row>
+    </table>
+    <table key="vaccination" index="2">
+      <title lang="en">Vaccination</title>
+      <title lang="cs">Očkování</title>
       <row index="0">
         <label lang="en">Vaccination at own request - vaccine administration</label>
         <label lang="cs">Očkování na vlastní žádost - aplikace očkovací látky</label>
-        <price>200,- Kč</price>
+        <price>200 Kč</price>
       </row>
     </table>
-    <table key="certificates">
+    <table key="certificates" index="3">
+      <title lang="en">Certificates and licenses</title>
+      <title lang="cs">Posudky a průkazy</title>
       <row index="0">
         <label lang="en">Issuance of medical fitness certificate for work in the food industry, for welder's license</label>
         <label lang="cs">Vystavení zdrav. způsobilosti pro práci v potravinářství, pro svářečský průkaz</label>
-        <price>300,- Kč</price>
+        <price>300 Kč</price>
       </row>
       <row index="1">
         <label lang="en">Medical fitness certificate for driving license, firearms license</label>
         <label lang="cs">Posudek o zdravotní způsobilosti k řidičskému oprávnění, zbrojní průkaz</label>
-        <price>500,- Kč</price>
+        <price>500 Kč</price>
       </row>
       <row index="2">
         <label lang="en">Occupational medical certificate</label>
         <label lang="cs">Pracovně-lékařský posudek</label>
-        <price>500,- Kč</price>
+        <price>500 Kč</price>
       </row>
     </table>
-    <table key="administrative">
+    <table key="administrative" index="4">
+      <title lang="en">Administrative tasks</title>
+      <title lang="cs">Administrativní úkony</title>
       <row index="0">
         <label lang="en">Copy from medical records - 1 page</label>
         <label lang="cs">Kopie ze zdravotní dokumentace - 1 strana</label>
-        <price>10,- Kč</price>
+        <price>10 Kč</price>
       </row>
       <row index="1">
         <label lang="en">Issuance of a duplicate vaccination card</label>
         <label lang="cs">Vystavení duplikátu očkovacího průkazu</label>
-        <price>200,- Kč</price>
+        <price>200 Kč</price>
       </row>
       <row index="2">
         <label lang="en">Extract from medical records at patient's request (for part-time job etc.)</label>
         <label lang="cs">Výpis ze zdrav. dokumentace na žádost pacienta (na brigádu apod.)</label>
-        <price>300,- Kč</price>
+        <price>300 Kč</price>
       </row>
       <row index="3">
         <label lang="en">Completion of insurance form for insurance company</label>
         <label lang="cs">Vyplnění pojistky pro pojišťovnu</label>
-        <price>300,- Kč</price>
+        <price>300 Kč</price>
       </row>
     </table>
-    <table key="other">
+    <table key="other" index="5">
+      <title lang="en">Other</title>
+      <title lang="cs">Ostatní</title>
       <row index="0">
         <label lang="en">Ear piercing:</label>
         <label lang="cs">Aplikace náušnic:</label>
-        <price>700,- Kč</price>
+        <price>700 Kč</price>
       </row>
       <row index="1">
         <label lang="en">Consultation on health status of unregistered patients:</label>
         <label lang="cs">Konzultace zdravotního stavu neregistrovaných pacientů:</label>
-        <price>1000,- Kč/hod</price>
+        <price>1000 Kč/hod</price>
       </row>
     </table>
   </tables>

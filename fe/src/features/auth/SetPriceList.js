@@ -6,6 +6,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Alert,
   Box,
+  Button,
   CircularProgress,
   IconButton,
   InputAdornment,
@@ -15,6 +16,7 @@ import {
   Typography,
 } from "@mui/material";
 import DeleteOutlinedIcon from "@mui/icons-material/DeleteOutlined";
+import DragIndicatorIcon from "@mui/icons-material/DragIndicator";
 import AddIcon from "@mui/icons-material/Add";
 import EditNoteIcon from "@mui/icons-material/EditNote";
 import VisibilityIcon from "@mui/icons-material/Visibility";
@@ -22,17 +24,25 @@ import ConfirmDeleteDialog from "@/components/ConfirmDeleteDialog";
 import { locales, useTranslation } from "@/i18n/useTranslation";
 import PriceList from "@/features/content/PriceList";
 import { getPriceList, savePriceList } from "@/features/content/priceListApi";
-import { DEFAULT_UNIT, TABLE_KEYS, resolvePriceList, toPayload } from "@/features/content/priceListData";
+import { DEFAULT_UNIT, resolvePriceList, toPayload } from "@/features/content/priceListData";
 import { pulseOrangeFieldSx } from "@/theme/pulseOrange";
 
 // Mirror the API's limits.
 const TEXT_MAX = 1000;
 const NUMBER_MAX = 7;
 const MAX_ROWS = 50;
+const MAX_GROUPS = 20;
 
-// Same light silver as the area behind; white while editing.
+const GROUP_BG = "#fbfbfb";
+
+// Silver fields, matching the title row; white while editing.
 const inputSx = {
   "& .MuiOutlinedInput-root": { bgcolor: "#eeeeee", "&.Mui-focused": { bgcolor: "#ffffff" } },
+};
+
+// Price item fields share the group background.
+const itemInputSx = {
+  "& .MuiOutlinedInput-root": { bgcolor: GROUP_BG, "&.Mui-focused": { bgcolor: "#ffffff" } },
 };
 
 const reveal = keyframes`
@@ -47,11 +57,17 @@ const pulse = keyframes`
 `;
 
 // Changes are saved when focus leaves the editor or the page closes.
-function PriceListEditor({ initial, locale, onSave }) {
+function PriceListEditor({ initial, locale, onSave, heading }) {
   const { t } = useTranslation();
   const [tables, setTables] = useState(initial);
-  // Table key and row index awaiting delete confirmation; null means the dialog is closed.
+  // Group index and row index awaiting delete confirmation; null means the dialog is closed.
   const [deleteTarget, setDeleteTarget] = useState(null);
+  // Index of the group awaiting delete confirmation; null means the dialog is closed.
+  const [deleteGroupIndex, setDeleteGroupIndex] = useState(null);
+  // Drag-and-drop state: the group being dragged and the group it is currently over.
+  const [dragIndex, setDragIndex] = useState(null);
+  const [overIndex, setOverIndex] = useState(null);
+  const nextGroupId = useRef(0);
 
   // Refs let the unmount cleanup save the latest values.
   const tablesRef = useRef(tables);
@@ -74,82 +90,197 @@ function PriceListEditor({ initial, locale, onSave }) {
     if (!event.currentTarget.contains(event.relatedTarget)) persist();
   };
 
-  const setRow = (key, index, changes) =>
-    setTables((prev) => ({
-      ...prev,
-      [key]: prev[key].map((row, i) => (i === index ? { ...row, ...changes } : row)),
-    }));
+  const setRow = (group, index, changes) =>
+    setTables((prev) =>
+      prev.map((table, g) =>
+        g === group ? { ...table, rows: table.rows.map((row, i) => (i === index ? { ...row, ...changes } : row)) } : table,
+      ),
+    );
+
+  const setTitle = (group, title) =>
+    setTables((prev) => prev.map((table, g) => (g === group ? { ...table, title } : table)));
 
   // Blank labels for every language keep the new row from picking up a default text; it is saved on blur.
-  const addRow = (key) =>
-    setTables((prev) => ({
-      ...prev,
-      [key]: [
-        ...prev[key],
-        {
-          label: "",
-          labels: Object.fromEntries(locales.map(({ code }) => [code, ""])),
-          number: "",
-          unit: DEFAULT_UNIT,
-          isNew: true,
-        },
-      ],
-    }));
+  const addRow = (group) =>
+    setTables((prev) =>
+      prev.map((table, g) =>
+        g === group
+          ? {
+              ...table,
+              rows: [
+                ...table.rows,
+                {
+                  label: "",
+                  labels: Object.fromEntries(locales.map(({ code }) => [code, ""])),
+                  number: "",
+                  unit: DEFAULT_UNIT,
+                  isNew: true,
+                },
+              ],
+            }
+          : table,
+      ),
+    );
 
   // A removed row cannot fire blur, so deleting saves right away.
-  const removeRow = ({ key, index }) => {
-    const next = { ...tables, [key]: tables[key].filter((_, i) => i !== index) };
+  const removeRow = ({ group, index }) => {
+    const next = tables.map((table, g) =>
+      g === group ? { ...table, rows: table.rows.filter((_, i) => i !== index) } : table,
+    );
     setTables(next);
     persist(next);
   };
 
+  // Blank titles for every language keep the new group from picking up a default text; it is added at the top.
+  const addGroup = () =>
+    setTables((prev) => [
+      {
+        key: `g${Date.now().toString(36)}${nextGroupId.current++}`,
+        title: "",
+        titles: Object.fromEntries(locales.map(({ code }) => [code, ""])),
+        rows: [],
+        isNew: true,
+      },
+      ...prev,
+    ]);
+
+  // Removing and moving a group save right away, like rows.
+  const removeGroup = (group) => {
+    const next = tables.filter((_, g) => g !== group);
+    setTables(next);
+    persist(next);
+  };
+
+  const moveGroup = (from, to) => {
+    const next = [...tables];
+    next.splice(to, 0, ...next.splice(from, 1));
+    setTables(next);
+    persist(next);
+  };
+
+  const clearDrag = () => {
+    setDragIndex(null);
+    setOverIndex(null);
+  };
+
+  // Only the handle is draggable, so text inside the fields stays selectable.
+  const handleDragStart = (index) => (event) => {
+    event.dataTransfer.effectAllowed = "move";
+    // Firefox requires data to be set for the drag to start.
+    event.dataTransfer.setData("text/plain", String(index));
+    const row = event.currentTarget.parentElement;
+    // The browser snapshots the row for the drag image, so the colour is set only for that moment.
+    row.style.backgroundColor = "#ffcc80";
+    event.dataTransfer.setDragImage(row, 0, 0);
+    setTimeout(() => {
+      row.style.backgroundColor = "";
+    }, 0);
+    setDragIndex(index);
+  };
+
+  const handleDragOver = (index) => (event) => {
+    if (dragIndex === null) return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect = "move";
+    if (overIndex !== index) setOverIndex(index);
+  };
+
+  const handleDrop = (index) => (event) => {
+    event.preventDefault();
+    if (dragIndex !== null && dragIndex !== index) moveGroup(dragIndex, index);
+    clearDrag();
+  };
+
   return (
-    <Stack spacing={2} onBlur={handleBlur} sx={{ p: 1, borderRadius: 1, bgcolor: "#eeeeee" }}>
-      {TABLE_KEYS.map((key) => (
-        <Stack key={key} spacing={1}>
-          <Typography
-            sx={{
-              px: 2,
-              py: 1.25,
-              borderRadius: 1,
-              bgcolor: "grey.500",
-              color: "common.white",
-              fontWeight: 700,
-              letterSpacing: 0.5,
-              textTransform: "uppercase",
-              fontSize: "0.875rem",
-            }}
-          >
-            {t(`priceList.tables.${key}.title`)}
-          </Typography>
-          {tables[key].map((row, index) => (
+    <Stack spacing={1} onBlur={handleBlur}>
+      <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", gap: 1 }}>
+        {heading}
+        <Button size="small" startIcon={<AddIcon />} disabled={tables.length >= MAX_GROUPS} onClick={addGroup} sx={{ flexShrink: 0 }}>
+          {t("setPriceList.addGroup")}
+        </Button>
+      </Stack>
+      <Stack spacing={2}>
+      {tables.map((table, group) => (
+        <Stack
+          key={table.key}
+          spacing={1}
+          onDragOver={handleDragOver(group)}
+          onDrop={handleDrop(group)}
+          sx={{
+            pb: 1,
+            overflow: "hidden",
+            // Rows below the title row stay inset from the group edges.
+            "& > :not(:first-of-type)": { mx: 1 },
+            border: "1px solid",
+            borderColor: "grey.500",
+            borderRadius: 2,
+            bgcolor: GROUP_BG,
+            opacity: dragIndex === group ? 0.4 : 1,
+            // Marks the drop position with a bar above the group.
+            boxShadow:
+              dragIndex !== null && overIndex === group && dragIndex !== group
+                ? (theme) => `0 -2px 0 0 ${theme.palette.primary.main}`
+                : "none",
+          }}
+        >
+          <Stack direction="row" spacing={1} sx={{ p: 1, bgcolor: "#eeeeee", alignItems: "flex-start" }}>
+            <Box
+              draggable
+              onDragStart={handleDragStart(group)}
+              onDragEnd={clearDrag}
+              aria-label={t("settings.moveService")}
+              sx={{ mt: 1, display: "flex", cursor: "grab", color: "action.active", "&:active": { cursor: "grabbing" } }}
+            >
+              <DragIndicatorIcon />
+            </Box>
+            <TextField
+              value={table.title}
+              onChange={(e) => setTitle(group, e.target.value)}
+              slotProps={{ htmlInput: { maxLength: TEXT_MAX, "aria-label": t("setPriceList.groupLabel") } }}
+              multiline
+              fullWidth
+              size="small"
+              // A field of a group added in this session keeps pulsing until it is filled in.
+              sx={[inputSx, table.isNew && !table.title.trim() && pulseOrangeFieldSx]}
+            />
+            <Tooltip title={t("setPriceList.deleteGroup")}>
+              <IconButton
+                color="error"
+                onClick={() => setDeleteGroupIndex(group)}
+                aria-label={t("setPriceList.deleteGroup")}
+              >
+                <DeleteOutlinedIcon />
+              </IconButton>
+            </Tooltip>
+          </Stack>
+          {table.rows.map((row, index) => (
             <Stack key={index} direction="row" spacing={1}>
               <TextField
                 label={t("setPriceList.rowLabel")}
                 value={row.label}
-                onChange={(e) => setRow(key, index, { label: e.target.value })}
+                onChange={(e) => setRow(group, index, { label: e.target.value })}
                 slotProps={{ htmlInput: { maxLength: TEXT_MAX } }}
                 fullWidth
                 size="small"
                 // A field of a row added in this session keeps pulsing until it is filled in.
-                sx={[inputSx, row.isNew && !row.label.trim() && pulseOrangeFieldSx]}
+                sx={[itemInputSx, row.isNew && !row.label.trim() && pulseOrangeFieldSx]}
               />
               <TextField
                 label={t("setPriceList.priceLabel")}
                 value={row.number}
-                onChange={(e) => setRow(key, index, { number: e.target.value.replace(/\D/g, "").slice(0, NUMBER_MAX) })}
+                onChange={(e) => setRow(group, index, { number: e.target.value.replace(/\D/g, "").slice(0, NUMBER_MAX) })}
                 slotProps={{
                   htmlInput: { inputMode: "numeric", maxLength: NUMBER_MAX },
                   // The currency unit is fixed and cannot be edited.
                   input: { endAdornment: <InputAdornment position="end">{row.unit}</InputAdornment> },
                 }}
                 size="small"
-                sx={[inputSx, { width: { xs: 170, sm: 220 }, flexShrink: 0 }, row.isNew && !row.number && pulseOrangeFieldSx]}
+                sx={[itemInputSx, { width: { xs: 170, sm: 220 }, flexShrink: 0 }, row.isNew && !row.number && pulseOrangeFieldSx]}
               />
               <Tooltip title={t("setPriceList.deleteRow")}>
                 <IconButton
                   color="error"
-                  onClick={() => setDeleteTarget({ key, index })}
+                  onClick={() => setDeleteTarget({ group, index })}
                   aria-label={t("setPriceList.deleteRow")}
                 >
                   <DeleteOutlinedIcon />
@@ -163,8 +294,8 @@ function PriceListEditor({ initial, locale, onSave }) {
                 <IconButton
                   size="small"
                   color="primary"
-                  disabled={tables[key].length >= MAX_ROWS}
-                  onClick={() => addRow(key)}
+                  disabled={table.rows.length >= MAX_ROWS}
+                  onClick={() => addRow(group)}
                   aria-label={t("setPriceList.addRow")}
                 >
                   <AddIcon fontSize="small" />
@@ -174,15 +305,27 @@ function PriceListEditor({ initial, locale, onSave }) {
           </Stack>
         </Stack>
       ))}
+      </Stack>
       <ConfirmDeleteDialog
         open={deleteTarget !== null}
         title={t("setPriceList.deleteRow")}
         text={t("setPriceList.deleteRowConfirm")}
-        name={deleteTarget ? tables[deleteTarget.key][deleteTarget.index]?.label : ""}
+        name={deleteTarget ? tables[deleteTarget.group].rows[deleteTarget.index]?.label : ""}
         onCancel={() => setDeleteTarget(null)}
         onConfirm={() => {
           removeRow(deleteTarget);
           setDeleteTarget(null);
+        }}
+      />
+      <ConfirmDeleteDialog
+        open={deleteGroupIndex !== null}
+        title={t("setPriceList.deleteGroup")}
+        text={t("setPriceList.deleteGroupConfirm")}
+        name={deleteGroupIndex !== null ? tables[deleteGroupIndex]?.title : ""}
+        onCancel={() => setDeleteGroupIndex(null)}
+        onConfirm={() => {
+          removeGroup(deleteGroupIndex);
+          setDeleteGroupIndex(null);
         }}
       />
     </Stack>
@@ -207,6 +350,12 @@ export default function SetPriceList() {
     },
     onSettled: () => queryClient.invalidateQueries({ queryKey: ["priceList"] }),
   });
+
+  const heading = (
+    <Typography variant="h5" component="h1">
+      {t("setPriceList.title")}
+    </Typography>
+  );
 
   return (
     <>
@@ -242,20 +391,22 @@ export default function SetPriceList() {
           animation: `${reveal} 0.6s ease-out`,
           p: 2,
           mx: { md: "-3%" },
-          bgcolor: "rgba(255, 255, 255, 0.8)",
+          bgcolor: "#ffffff",
           borderRadius: 2,
+          // Scales fonts, lines and spacing together.
+          zoom: 0.93,
         }}
       >
-        <Typography variant="h5" component="h1" gutterBottom>
-          {t("setPriceList.title")}
-        </Typography>
-
         <Stack spacing={1}>
           {isPending ? (
-            <CircularProgress size={24} />
+            <>
+              {heading}
+              <CircularProgress size={24} />
+            </>
           ) : (
             <PriceListEditor
               key={locale}
+              heading={heading}
               initial={resolvePriceList(stored, locale)}
               locale={locale}
               onSave={(payload) => mutation.mutate(payload)}

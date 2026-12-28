@@ -42,49 +42,49 @@
       "school": {
         "title": "Škola",
         "rows": [
-          { "label": "Přihláška plávání kojenců", "price": "100,- Kč" },
-          { "label": "Přihláška do jeslí a mateřské školky", "price": "200,- Kč" },
-          { "label": "Posudek o zdravotní způsobilosti ke vzdělání - střední a vysoká škola (1 obor)", "price": "200,- Kč" },
-          { "label": "Posudek o zdravotní způsobilosti ke vzdělání - střední a vysoká škola (další obor)", "price": "100,- Kč" },
-          { "label": "Posudek o zdravotní způsobilosti k účasti na zotavovacích akcích", "price": "300,- Kč" }
+          { "label": "Přihláška plávání kojenců", "price": "100 Kč" },
+          { "label": "Přihláška do jeslí a mateřské školky", "price": "200 Kč" },
+          { "label": "Posudek o zdravotní způsobilosti ke vzdělání - střední a vysoká škola (1 obor)", "price": "200 Kč" },
+          { "label": "Posudek o zdravotní způsobilosti ke vzdělání - střední a vysoká škola (další obor)", "price": "100 Kč" },
+          { "label": "Posudek o zdravotní způsobilosti k účasti na zotavovacích akcích", "price": "300 Kč" }
         ]
       },
       "sport": {
         "title": "Sport - sportovní posudky mají podle legislativy platnost 1 rok",
         "rows": [
-          { "label": "Posudek o zdravotní způsobilosti pro výkonnostní sport - vstupní výkonnostní", "price": "400,- Kč" },
-          { "label": "Posudek o zdravotní způsobilosti pro výkonnostní sport - opakovaná výkonnostní", "price": "300,- Kč" },
-          { "label": "Posudek o zdravotní způsobilosti pro sport - organizovaný sport, školní plávání, TV", "price": "200,- Kč" }
+          { "label": "Posudek o zdravotní způsobilosti pro výkonnostní sport - vstupní výkonnostní", "price": "400 Kč" },
+          { "label": "Posudek o zdravotní způsobilosti pro výkonnostní sport - opakovaná výkonnostní", "price": "300 Kč" },
+          { "label": "Posudek o zdravotní způsobilosti pro sport - organizovaný sport, školní plávání, TV", "price": "200 Kč" }
         ]
       },
       "vaccination": {
         "title": "Očkování",
         "rows": [
-          { "label": "Očkování na vlastní žádost - aplikace očkovací látky", "price": "200,- Kč" }
+          { "label": "Očkování na vlastní žádost - aplikace očkovací látky", "price": "200 Kč" }
         ]
       },
       "certificates": {
         "title": "Posudky a průkazy",
         "rows": [
-          { "label": "Vystavení zdrav. způsobilosti pro práci v potravinářství, pro svářečský průkaz", "price": "300,- Kč" },
-          { "label": "Posudek o zdravotní způsobilosti k řidičskému oprávnění, zbrojní průkaz", "price": "500,- Kč" },
-          { "label": "Pracovně-lékařský posudek", "price": "500,- Kč" }
+          { "label": "Vystavení zdrav. způsobilosti pro práci v potravinářství, pro svářečský průkaz", "price": "300 Kč" },
+          { "label": "Posudek o zdravotní způsobilosti k řidičskému oprávnění, zbrojní průkaz", "price": "500 Kč" },
+          { "label": "Pracovně-lékařský posudek", "price": "500 Kč" }
         ]
       },
       "administrative": {
         "title": "Administrativní úkony",
         "rows": [
-          { "label": "Kopie ze zdravotní dokumentace - 1 strana", "price": "10,- Kč" },
-          { "label": "Vystavení duplikátu očkovacího průkazu", "price": "200,- Kč" },
-          { "label": "Výpis ze zdrav. dokumentace na žádost pacienta (na brigádu apod.)", "price": "300,- Kč" },
-          { "label": "Vyplnění pojistky pro pojišťovnu", "price": "300,- Kč" }
+          { "label": "Kopie ze zdravotní dokumentace - 1 strana", "price": "10 Kč" },
+          { "label": "Vystavení duplikátu očkovacího průkazu", "price": "200 Kč" },
+          { "label": "Výpis ze zdrav. dokumentace na žádost pacienta (na brigádu apod.)", "price": "300 Kč" },
+          { "label": "Vyplnění pojistky pro pojišťovnu", "price": "300 Kč" }
         ]
       },
       "other": {
         "title": "Ostatní",
         "rows": [
-          { "label": "Aplikace náušnic:", "price": "700,- Kč" },
-          { "label": "Konzultace zdravotního stavu neregistrovaných pacientů:", "price": "1000,- Kč/hod" }
+          { "label": "Aplikace náušnic:", "price": "700 Kč" },
+          { "label": "Konzultace zdravotního stavu neregistrovaných pacientů:", "price": "1000 Kč/hod" }
         ]
       }
     }
@@ -403,6 +403,10 @@
     "deleteRow": "Smazat řádek",
     "deleteRowConfirm": "Opravdu chcete tento řádek smazat?",
     "addRow": "Přidat řádek",
+    "groupLabel": "Název skupiny",
+    "deleteGroup": "Smazat skupinu",
+    "deleteGroupConfirm": "Opravdu chcete tuto skupinu smazat včetně všech jejích řádků?",
+    "addGroup": "Přidat skupinu",
     "loadFailed": "Ceník se nepodařilo načíst.",
     "saveFailed": "Ceník se nepodařilo uložit.",
     "showPreview": "Zobrazit náhled ceníku",

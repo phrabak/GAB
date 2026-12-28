@@ -14,7 +14,7 @@ import {
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "@/i18n/useTranslation";
 import { getPriceList } from "./priceListApi";
-import { TABLE_KEYS, formatPrice, resolvePriceList } from "./priceListData";
+import { formatPrice, resolvePriceList } from "./priceListData";
 
 function PriceTable({ title, rows }) {
   return (
@@ -70,11 +70,10 @@ export default function PriceList() {
   const { t, locale } = useTranslation();
 
   const { data: stored } = useQuery({ queryKey: ["priceList"], queryFn: getPriceList });
-  const rowsByTable = resolvePriceList(stored, locale);
-  const tables = TABLE_KEYS.map((key) => ({
-    key,
-    title: t(`priceList.tables.${key}.title`),
-    rows: rowsByTable[key].map((row) => ({ label: row.label, price: formatPrice(row) })),
+  const tables = resolvePriceList(stored, locale).map((table) => ({
+    key: table.key,
+    title: table.title,
+    rows: table.rows.map((row) => ({ label: row.label, price: formatPrice(row) })),
   }));
 
   return (
