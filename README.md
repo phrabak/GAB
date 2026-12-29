@@ -173,11 +173,11 @@ GIT: push publish folder into git
 # 1. Remove the ignore rule (or edit .gitignore by hand and delete the line "publish/")
 (Get-Content .gitignore) | Where-Object { $_ -ne 'publish/' } | Set-Content .gitignore
 
-# 2. Stage the folder
-git add .gitignore publish -f
+# 2. Stage all changes
+git add .
 
 # 4. Commit and push
-git commit -m "Add publish output"
+git commit -m "update the message"
 git push origin
 ```
 
